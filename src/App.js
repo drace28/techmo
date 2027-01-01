@@ -48,17 +48,14 @@ export default class App extends Component {
               <Route path="/">
                 <Home />
               </Route>
-              <Analytics />     
             </Switch>
             <LoadingBar
               color='#7c8dd9'
               height={4}
               progress={this.state.progress} />
-
-            
-
           </Router>
         </div>
+        <Analytics />
       </>
     );
   }
