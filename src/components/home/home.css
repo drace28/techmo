@@ -16,7 +16,7 @@
 .button.ghost { border:1px solid rgba(255,255,255,.5); color:#fff; }
 .button.ghost:hover { background:#fff; color:var(--ink); }
 .button.light { background:#fff; color:var(--ink); }
-.trust-strip { display:grid; grid-template-columns:repeat(4,1fr); background:var(--green); color:#fff; padding:0 max(7vw,24px); }
+.trust-strip { display:grid; grid-template-columns:repeat(5,1fr); background:var(--green); color:#fff; padding:0 max(7vw,24px); }
 .trust-strip div { padding:28px 32px; border-left:1px solid rgba(255,255,255,.13); display:flex; flex-direction:column; gap:6px; }
 .trust-strip div:last-child { border-right:1px solid rgba(255,255,255,.13); }
 .trust-strip strong { font-family:'Manrope'; font-size:21px; color:var(--lime); }
@@ -33,6 +33,11 @@
 .feature-card span { position:absolute; right:32px; top:35px; font-size:12px; color:#87928d; }
 .feature-card h3 { margin:0 0 14px; font-family:'Manrope'; font-size:28px; }
 .feature-card p { margin:0; max-width:480px; color:var(--muted); line-height:1.65; }
+.manufacturing-overview { margin-top:24px; padding:55px; background:var(--green); color:#fff; display:grid; grid-template-columns:.85fr 1.15fr; gap:70px; }
+.manufacturing-overview h3 { margin:0; font-family:'Manrope'; font-size:38px; line-height:1.12; letter-spacing:-.04em; }
+.manufacturing-overview p { margin:0 0 18px; color:rgba(255,255,255,.72); line-height:1.72; }
+.manufacturing-overview p:last-child { margin-bottom:0; }
+.manufacturing-overview strong { color:var(--lime); }
 .product-preview { background:var(--cream); padding:110px max(7vw,24px); display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:flex-end; }
 .product-preview h2 { max-width:590px; }
 .range-list { border-top:1px solid var(--line); }
@@ -50,6 +55,7 @@
   .trust-strip div { padding:22px 16px; }
   .section-heading { display:block; }
   .section-heading h2 { margin-bottom:25px; }
+  .manufacturing-overview { grid-template-columns:1fr; gap:35px; padding:40px 28px; }
   .feature-grid,.product-preview { grid-template-columns:1fr; }
   .product-preview { gap:45px; }
   .text-link { grid-column:1; }
@@ -65,6 +71,8 @@
   .about-section { padding:80px 20px; }
   .feature-card img { height:240px; }
   .feature-card>div { padding:25px; }
+  .manufacturing-overview { padding:35px 22px; }
+  .manufacturing-overview h3 { font-size:31px; }
   .product-preview { padding:75px 20px; }
   .range-list div { grid-template-columns:85px 1fr; }
   .cta-section { padding:70px 20px; }

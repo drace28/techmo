@@ -3,7 +3,7 @@
 .page-hero h1 { max-width:1000px; }
 .page-hero>p { max-width:620px; margin:30px 0 0; font-size:18px; line-height:1.65; color:rgba(255,255,255,.72); }
 .catalog { max-width:1260px; margin:auto; padding:80px 24px 120px; }
-.catalog-tabs { display:flex; gap:8px; border-bottom:1px solid var(--line); margin-bottom:65px; }
+.catalog-tabs { display:flex; gap:8px; border-bottom:1px solid var(--line); margin-bottom:65px; flex-wrap:wrap; }
 .catalog-tabs button { padding:16px 28px; border:0; border-bottom:3px solid transparent; background:transparent; color:#718079; font-weight:600; cursor:pointer; }
 .catalog-tabs button.active { color:var(--ink); border-bottom-color:var(--green); }
 .catalog-intro { display:grid; grid-template-columns:130px 1fr 1fr; gap:35px; align-items:start; margin-bottom:55px; }
@@ -35,7 +35,7 @@
 @media(max-width:560px){
   .catalog { padding:55px 20px 85px; }
   .catalog-tabs { margin-bottom:45px; }
-  .catalog-tabs button { flex:1; padding:14px 10px; }
+  .catalog-tabs button { flex:1 0 42%; padding:14px 10px; }
   .product-image { height:250px; }
   .product-body { padding:25px; }
   .catalog-cta { padding:65px 20px; }
