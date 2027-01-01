@@ -6,6 +6,7 @@ import NavBar from "./components/navbar";
 import Home from "./components/home/home";
 import Slider from "./components/products/Products.js";
 import Contact from "./components/contact_us/contact";
+import { Analytics } from "@vercel/analytics/react";
 import {
   BrowserRouter as Router,
   Switch,
@@ -47,6 +48,7 @@ export default class App extends Component {
               <Route path="/">
                 <Home />
               </Route>
+              <Analytics />     
             </Switch>
             <LoadingBar
               color='#7c8dd9'
