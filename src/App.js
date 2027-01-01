@@ -1,5 +1,5 @@
 import "./App.css";
-import React, { Component } from "react";
+import React, { Component, useEffect } from "react";
 import LoadingBar from 'react-top-loading-bar'
 
 import NavBar from "./components/navbar";
@@ -11,7 +11,21 @@ import {
   BrowserRouter as Router,
   Switch,
   Route,
+  useLocation,
 } from "react-router-dom";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const previousBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    document.documentElement.style.scrollBehavior = previousBehavior;
+  }, [pathname]);
+
+  return null;
+};
 
 export default class App extends Component {
 
@@ -31,6 +45,7 @@ export default class App extends Component {
         <div>
           <div style={{ display: "flex" }}> </div>
           <Router>
+            <ScrollToTop />
             <NavBar />
             <Switch>
               <Route path="/products">
