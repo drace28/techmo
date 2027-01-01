@@ -1,56 +1,88 @@
-
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
-
 import banner from './assests/banner.jpg';
 import expertise from './assests/expertise.jpg';
 import quality from './assests/quality.jpg';
-import './home.css';
 import Footer from '../footer/footer';
-export class Home extends Component {
-    render() {
-        return (
-        <>
-            <div className="home">
-            <div className="banner">
-                <center><img src={banner}></img></center>
-            </div>
-            <center><section className='content'>
-            <div className="home-text">
-                <center><h1>About <span class = "about-t">Techmo</span><span className='about-p'> Pipes & Fittings</span></h1></center>
-                <div className='about'>
-    <div className='column'>
-        <img src={expertise} alt='Expertise'></img>
-        <center><h2>Our Expertise</h2></center>
-        <p>
-            Techmo pipes has over 18 years of experience in the manufacturing industry.
-            Our team of experts has the knowledge and expertise to provide our customers with customized solutions to meet their unique needs.
-            We specialize in PVC & HDPE pipes.
-        </p>
-    </div>
+import './home.css';
 
-    <div className='column'>
-        <img src={quality} alt="Quality"></img>
-        <center><h2>Quality</h2></center>
-        <p>
-            We are committed to providing our customers with the highest quality products and services.
-            We strive to exceed customer expectations by delivering superior products and services on time, every time.
-        </p>
-    </div>
-</div>
+class Home extends Component {
+  render() {
+    return (
+      <>
+        <main className="home-page">
+          <section className="hero">
+            <img className="hero-image" src={banner} alt="Industrial pipe manufacturing facility" />
+            <div className="hero-shade" />
+            <div className="hero-content">
+              <span className="eyebrow">Engineered for lasting performance</span>
+              <h1>Reliable pipes for <em>every flow.</em></h1>
+              <p>High-performance PVC and uPVC piping solutions manufactured with precision, consistency and 18+ years of industry expertise.</p>
+              <div className="hero-actions">
+                <Link className="button primary" to="/products">Explore products</Link>
+                <Link className="button ghost" to="/contactus">Request a quote</Link>
+              </div>
+            </div>
+          </section>
 
-                
+          <section className="trust-strip" aria-label="Company highlights">
+            <div><strong>18+</strong><span>Years of expertise</span></div>
+            <div><strong>PVC / uPVC</strong><span>Specialized solutions</span></div>
+            <div><strong>Pan-India</strong><span>Customer reach</span></div>
+            <div><strong>Quality</strong><span>Built into every product</span></div>
+          </section>
+
+          <section className="about-section">
+            <div className="section-heading">
+              <span className="eyebrow dark">About Shree Balaji Poly Pipes</span>
+              <h2>Made with purpose.<br />Delivered with confidence.</h2>
+              <p>For nearly two decades, we have helped infrastructure, agriculture and industrial projects move forward with dependable piping systems.</p>
             </div>
-            </section></center>
-            <div style={{ display: "flex" }}>
-            <Footer/>
+            <div className="feature-grid">
+              <article className="feature-card">
+                <img src={expertise} alt="Pipe manufacturing expertise" />
+                <div>
+                  <span>01</span>
+                  <h3>Deep expertise</h3>
+                  <p>Our experienced team combines manufacturing knowledge with practical application insight to deliver the right solution.</p>
+                </div>
+              </article>
+              <article className="feature-card">
+                <img src={quality} alt="Quality pipe products" />
+                <div>
+                  <span>02</span>
+                  <h3>Quality first</h3>
+                  <p>Controlled processes and careful quality checks help every pipe meet demanding standards for strength and longevity.</p>
+                </div>
+              </article>
             </div>
-            
-        </div>
-        
-        </>
-        
-        )
-    }
+          </section>
+
+          <section className="product-preview">
+            <div>
+              <span className="eyebrow">Our product range</span>
+              <h2>Solutions for demanding applications.</h2>
+            </div>
+            <div className="range-list">
+              <div><span>PVC</span><p>Pipes and fittings for reliable everyday flow.</p></div>
+              <div><span>uPVC</span><p>Durable pipe systems for pressure applications.</p></div>
+            </div>
+            <Link className="text-link" to="/products">View all products <b>→</b></Link>
+          </section>
+
+          <section className="cta-section">
+            <div>
+              <span className="eyebrow">Let’s build something reliable</span>
+              <h2>Need the right pipe solution?</h2>
+              <p>Tell us about your project and our team will help you find the right product range.</p>
+            </div>
+            <Link className="button light" to="/contactus">Talk to our team</Link>
+          </section>
+        </main>
+        <Footer />
+      </>
+    );
+  }
 }
-export default Home
+
+export default Home;

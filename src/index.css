@@ -1,13 +1,23 @@
+* { box-sizing: border-box; }
+:root {
+  --ink: #10251f;
+  --green: #173f35;
+  --green-2: #245c4d;
+  --lime: #bddb66;
+  --cream: #f4f1e8;
+  --paper: #faf9f5;
+  --muted: #68756f;
+  --line: rgba(16,37,31,.14);
+}
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: 'DM Sans', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
+button, input, textarea { font: inherit; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--lime); color: var(--ink); }

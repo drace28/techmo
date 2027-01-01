@@ -1,52 +1,33 @@
 import React, { Component } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import './navbar.css';
-import logo from './logo.png';
 
 class Navbar extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      isDropdownOpen: false,
-    };
-  }
+  state = { isOpen: false };
 
-  toggleDropdown = () => {
-    this.setState((prevState) => ({
-      isDropdownOpen: !prevState.isDropdownOpen,
-    }));
-  };
+  toggleMenu = () => this.setState(({ isOpen }) => ({ isOpen: !isOpen }));
+  closeMenu = () => this.setState({ isOpen: false });
 
   render() {
-    const { isDropdownOpen } = this.state;
-
+    const { isOpen } = this.state;
+    const logo = `${process.env.PUBLIC_URL}/SBPL_Logo.png`;
     return (
-      <>
-        <div className="navbar">
-          <div className="logo">
-            <img src={logo} alt="logo" />
+      <header className="site-header">
+        <nav className="navbar" aria-label="Main navigation">
+          <Link className="brand" to="/" onClick={this.closeMenu}>
+            <img src={logo} alt="Shree Balaji Poly Pipes" />
+          </Link>
+          <button className={`menu-toggle ${isOpen ? 'open' : ''}`} onClick={this.toggleMenu} aria-label="Toggle navigation" aria-expanded={isOpen}>
+            <span /><span /><span />
+          </button>
+          <div className={`nav-panel ${isOpen ? 'open' : ''}`}>
+            <NavLink exact to="/" activeClassName="active" onClick={this.closeMenu}>Home</NavLink>
+            <NavLink to="/products" activeClassName="active" onClick={this.closeMenu}>Products</NavLink>
+            <NavLink to="/contactus" activeClassName="active" onClick={this.closeMenu}>Contact</NavLink>
+            <Link className="nav-cta" to="/contactus" onClick={this.closeMenu}>Get a quote</Link>
           </div>
-          <div className="nav-links">
-            <ul className="nav-list">
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/products">Products</Link></li>
-              <li><Link to="/aboutus">About Us</Link></li>
-              <li><Link to="/contactus">Contact Us</Link></li>
-            </ul>
-          </div>
-          <div className="dropdown-icon" onClick={this.toggleDropdown}>
-            &#9776; {/* Unicode hamburger icon */}
-          </div>
-          <div className={`dropdown-content ${isDropdownOpen ? 'show' : ''}`}>
-            <ul>
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/products">Products</Link></li>
-              <li><Link to="/aboutus">About Us</Link></li>
-              <li><Link to="/contactus">Contact Us</Link></li>
-            </ul>
-          </div>
-        </div>
-      </>
+        </nav>
+      </header>
     );
   }
 }

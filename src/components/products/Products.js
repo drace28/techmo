@@ -1,132 +1,79 @@
 import React, { Component } from 'react';
-import './Products.css';
+import { Link } from 'react-router-dom';
 import Footer from '../footer/footer';
+import './Products.css';
 
-class Slider extends Component {
+class Products extends Component {
   state = {
     sections: [
       {
         name: 'PVC',
+        description: 'Versatile, corrosion-resistant piping and fittings for dependable flow across a wide range of applications.',
         products: [
-          { 
-            name: 'Pipes', 
-            ranges: ['4-inch', '6-inch', '8-inch'],
-            image: require('./assests/pvc_pipe.jpeg')
-          },
-          { 
-            name: 'Fittings', 
-            ranges: ['Elbow', 'Tee', 'Coupler'],
-            image: require('./assests/pvc_fittings.jpeg') 
-          },
-          // { 
-          //   name: 'Bundles', 
-          //   ranges: ['50m', '100m', '200m'],
-          //   image: require('./assests/pvc_bundles.jpeg')
-          // }
+          { name: 'PVC Pipes', ranges: ['4-inch', '6-inch', '8-inch'], image: require('./assests/pvc_pipe.jpeg') },
+          { name: 'PVC Fittings', ranges: ['Elbow', 'Tee', 'Coupler'], image: require('./assests/pvc_fittings.jpeg') }
         ]
       },
-      // {
-      //   name: 'HDPE',
-      //   products: [
-      //     { 
-      //       name: 'Rolls', 
-      //       ranges: ['100GSM', '150GSM', '200GSM'],
-      //       image: require('./assests/hdpe_roll.jpeg')
-      //     },
-      //     { 
-      //       name: 'Pipes', 
-      //       ranges: ['DR11', 'DR13.5', 'DR17'],
-      //       image: require('./assests/hdpe_pipes.jpeg')
-      //     }
-      //   ]
-      // },
-      // {
-      //   name: 'CPVC',
-      //   products: [
-      //     { 
-      //       name: 'Pipes', 
-      //       ranges: ['CTS', 'SDR 13.5', 'Schedule 40'],
-      //       image: require('./assests/cpvc_pipe.jpeg')
-      //     },
-      //     { 
-      //       name: 'Fittings', 
-      //       ranges: ['Elbow', 'Tee', 'Coupler'],
-      //       image: require('./assests/cpvc_fittings.jpeg')
-      //     }
-      //   ]
-      // },
       {
         name: 'uPVC',
+        description: 'Rigid, durable piping systems designed for consistent pressure performance and long service life.',
         products: [
-          { 
-            name: 'Pipes', 
-            ranges: ['Class 1', 'Class 2', 'Class 3'],
-            image: require('./assests/upvc_pipe.jpeg')
-          },
-          // { 
-          //   name: 'Fittings', 
-          //   ranges: ['Elbow', 'Tee', 'Coupler'],
-          //   image: require('./assests/upvc_fittings.jpeg')
-          // }
+          { name: 'uPVC Pipes', ranges: ['Class 1', 'Class 2', 'Class 3'], image: require('./assests/upvc_pipe.jpeg') }
         ]
       }
     ],
     activeSection: 'PVC'
   };
 
-  setActiveSection = (sectionName) => {
-    this.setState({ activeSection: sectionName });
-  };
+  setActiveSection = (activeSection) => this.setState({ activeSection });
 
   render() {
     const { sections, activeSection } = this.state;
-    const currentSection = sections.find(section => section.name === activeSection);
-
+    const current = sections.find((section) => section.name === activeSection);
     return (
       <>
-        <div className="product-catalog-container">
-          <div className="section-tabs">
-            {sections.map(section => (
-              <div 
-                key={section.name}
-                className={`section-tab ${section.name === activeSection ? 'active' : ''}`}
-                onClick={() => this.setActiveSection(section.name)}
-              >
-                {section.name}
-              </div>
-            ))}
-          </div>
-
-          <div className="section-content">
-            <h2 className="section-title">{activeSection} Products</h2>
-            
-            <div className="products-grid">
-              {currentSection.products.map((product, index) => (
-                <div key={index} className="product-card">
-                  <div className="product-image">
-                    <img src={product.image} alt={product.name} />
-                  </div>
-                  <div className="product-info">
-                    <h3 className="product-name">{product.name}</h3>
-                    <div className="product-ranges">
-                      <h4>Available Ranges:</h4>
-                      <ul>
-                        {product.ranges.map((range, idx) => (
-                          <li key={idx}>{range}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <button className="view-details-btn">View Details</button>
-                  </div>
-                </div>
+        <main className="products-page">
+          <section className="page-hero products-hero">
+            <span className="eyebrow">Products</span>
+            <h1>Engineered pipes.<br /><em>Built for the long run.</em></h1>
+            <p>Explore our PVC and uPVC range, designed for strength, consistency and reliable performance.</p>
+          </section>
+          <section className="catalog">
+            <div className="catalog-tabs" role="tablist">
+              {sections.map((section) => (
+                <button key={section.name} className={section.name === activeSection ? 'active' : ''} onClick={() => this.setActiveSection(section.name)} role="tab" aria-selected={section.name === activeSection}>
+                  {section.name}
+                </button>
               ))}
             </div>
-          </div>
-        </div>
+            <div className="catalog-intro">
+              <span>{activeSection} range</span>
+              <h2>{activeSection} products</h2>
+              <p>{current.description}</p>
+            </div>
+            <div className="product-grid">
+              {current.products.map((product, index) => (
+                <article className="product-card" key={product.name}>
+                  <div className="product-image"><img src={product.image} alt={product.name} /></div>
+                  <div className="product-body">
+                    <span>0{index + 1}</span>
+                    <h3>{product.name}</h3>
+                    <ul>{product.ranges.map((range) => <li key={range}>{range}</li>)}</ul>
+                    <Link to="/contactus">Enquire about this product →</Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+          <section className="catalog-cta">
+            <div><span className="eyebrow">Need help choosing?</span><h2>Let’s match the right range to your project.</h2></div>
+            <Link className="button primary" to="/contactus">Contact our team</Link>
+          </section>
+        </main>
         <Footer />
       </>
     );
   }
 }
 
-export default Slider;
+export default Products;
