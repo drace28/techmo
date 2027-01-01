@@ -18,6 +18,13 @@
 .contact-form textarea { height:95px; resize:vertical; }
 .captcha { margin:8px 0 28px; overflow:hidden; }
 .contact-form .button { width:100%; }
+.contact-form .button:disabled { cursor:not-allowed; opacity:.65; }
+.contact-form [data-formspree-error],.form-error { margin:-12px 0 18px; color:#a13d35; font-size:13px; line-height:1.45; }
+.form-success { background:var(--green); color:#fff; padding:55px 45px; min-height:420px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+.form-success>span { color:var(--lime); font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+.form-success h2 { margin:18px 0 14px; font-family:'Manrope'; font-size:56px; letter-spacing:-.045em; }
+.form-success p { max-width:470px; margin:0 0 30px; color:rgba(255,255,255,.72); line-height:1.65; }
+.form-success .button { text-decoration:none; }
 @media(max-width:900px){
   .contact-layout { grid-template-columns:1fr; gap:65px; padding:85px 20px; }
 }
